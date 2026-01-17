@@ -1,7 +1,12 @@
 import sys
 import click
 
-from .checks import check_post_fields, check_post_not_found, check_posts_list
+from .checks import (
+    check_post_fields,
+    check_post_not_found,
+    check_posts_list,
+    check_users_list,
+)
 from .config import Settings
 from .report import save_report, summary
 
@@ -23,6 +28,7 @@ def run(base_url, timeout, report_path):
 
     results = [
         check_posts_list(base_url, timeout),
+        check_users_list(base_url, timeout),
         check_post_fields(base_url, timeout),
         check_post_not_found(base_url, timeout),
     ]

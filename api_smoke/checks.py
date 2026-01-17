@@ -11,6 +11,16 @@ def check_posts_list(base_url, timeout):
     }
 
 
+def check_users_list(base_url, timeout):
+    response = get(f"{base_url}/users", timeout)
+    ok = response.status_code == 200 and isinstance(response.json(), list)
+    return {
+        "name": "users_list",
+        "ok": ok,
+        "status": response.status_code,
+    }
+
+
 def check_post_fields(base_url, timeout, post_id=1):
     response = get(f"{base_url}/posts/{post_id}", timeout)
     data = response.json()
