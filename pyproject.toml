@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-smoke"
+version = "0.1.0"
+description = "CLI simple para smoke tests de API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Stove Dove", email = "stovedove@users.noreply.github.com"}]
+dependencies = [
+  "requests>=2.31.0",
+  "click>=8.1.7",
+  "pydantic>=2.5.0",
+  "pydantic-settings>=2.1.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0"
+]
+
+[project.scripts]
+api-smoke = "api_smoke.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
